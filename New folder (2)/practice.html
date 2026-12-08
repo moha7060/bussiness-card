@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maxamed - Business Card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #090d16;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      padding: 30px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(65, 137, 221, 0.18);
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .name {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .role {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #60a5fa;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .flag-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .flag-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-list a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-list a:hover {
+      color: #60a5fa;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      fill: #60a5fa;
+      flex-shrink: 0;
+    }
+
+    /* Self-Contained Custom Vector Map */
+    .vector-map {
+      position: relative;
+      width: 100%;
+      height: 145px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b1220;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: block;
+      text-decoration: none;
+    }
+
+    .vector-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Animated Pulsing Location Pin */
+    .pin-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pin-pulse {
+      position: absolute;
+      top: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(65, 137, 221, 0.45);
+      animation: pulse 2s infinite;
+    }
+
+    .pin-dot {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      margin-top: 13px;
+      background: #4189DD;
+      border: 2.5px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .pin-label {
+      margin-top: 6px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="top">
+      <div>
+        <h1 class="name">Maxamed</h1>
+        <p class="role">Software Developer</p>
+      </div>
+
+      <div class="flag-circle" title="Somalia">
+        <svg viewBox="0 0 54 54">
+          <rect width="54" height="54" fill="#4189DD"/>
+          <polygon fill="#FFFFFF" points="27,13.5 29.97,22.64 39.58,22.64 31.8,28.29 34.77,37.43 27,31.78 19.23,37.43 22.2,28.29 14.42,22.64 24.03,22.64"/>
+        </svg>
+      </div>
+    </div>
+
+    <ul class="contact-list">
+      <li>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <a href="mailto:maxamed@example.com">maxamed@example.com</a>
+      </li>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        <a href="tel:+252610000000">+252 61 000 0000</a>
+      </li>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        <span>Makka Al-Mukarama Rd, Mogadishu</span>
+      </li>
+    </ul>
+
+    <!-- 100% Offline Dark Vector Map -->
+    <a class="vector-map" href="https://google.com" target="_blank" title="Open in Google Maps">
+      <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+        <!-- Land Background -->
+        <rect width="400" height="160" fill="#0d1526"/>
+        
+        <!-- Indian Ocean Coastline (Bottom Right) -->
+        <path d="M 270 160 Q 310 110 400 85 L 400 160 Z" fill="#132644"/>
+        <path d="M 270 160 Q 310 110 400 85" fill="none" stroke="#25487a" stroke-width="2"/>
+
+        <!-- City Block Grids -->
+        <g stroke="#1b2842" stroke-width="2">
+          <line x1="0" y1="35" x2="360" y2="35"/>
+          <line x1="0" y1="115" x2="290" y2="115"/>
+          <line x1="65" y1="0" x2="65" y2="160"/>
+          <line x1="145" y1="0" x2="145" y2="160"/>
+          <line x1="285" y1="0" x2="285" y2="135"/>
+          <line x1="30" y1="0" x2="110" y2="160"/>
+        </g>
+
+        <!-- Main Arteries (Makka Al-Mukarama & Wadnaha) -->
+        <path d="M -10 95 Q 160 80 340 40" fill="none" stroke="#2b416b" stroke-width="5"/>
+        <path d="M 195 -10 L 225 165" fill="none" stroke="#24375c" stroke-width="4"/>
+
+        <!-- Subtle Street Labels -->
+        <text x="22" y="83" fill="#4e6896" font-size="8" font-family="sans-serif" transform="rotate(-6 22,83)">MAKKA AL-MUKARAMA RD</text>
+        <text x="322" y="138" fill="#3a68a8" font-size="8" font-family="sans-serif" font-weight="bold">INDIAN OCEAN</text>
+      </svg>
+
+      <!-- Pulsing Location Pin -->
+      <div class="pin-wrapper">
+        <div class="pin-pulse"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-label">Mogadishu HQ</div>
+      </div>
+    </a>
+  </div>
+
+</body>
+</html>
